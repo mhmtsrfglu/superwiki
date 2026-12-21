@@ -35,9 +35,13 @@ Needs the task module (`docs/tasks/`). If it is missing, say so and offer sw-ini
 
    | Class | The task file shows | Route |
    | --- | --- | --- |
-   | large | any of: more than six "Done when" items; more than one area; a question left open in "Notes"; `review:` set; a new format, interface or migration other work will depend on | sw-plan, the user's approval, then sw-implement |
+   | large | any of: more than six "Done when" items; more than one area; a question left open in "Notes"; a note or a "Done when" item that leaves a decision to the plan; a new format, interface or migration other work will depend on | sw-plan, the user's approval, then sw-implement |
    | small | all four conditions of the rule above: one area, three "Done when" items or fewer, nothing left open, three files or fewer named | sw-implement directly; no plan, no note |
-   | medium | everything else: one area, nothing open, and four to six "Done when" items or more than three files or the files not shown | an "Approach" note in "Notes", then sw-implement |
+   | medium | everything else: one area, nothing open or left to the plan, and four to six "Done when" items or more than three files or the files not shown | an "Approach" note in "Notes", then sw-implement |
+
+   A note or a "Done when" item leaves a decision to the plan when it names the plan as the place where something is shown or decided: "the plan shows that the rule does not break matching", "the plan says why it does not cover stored reports". It makes the task large, however few its items, because no other route writes a plan that could carry the decision.
+
+   `review:` is in no row: a task with `review:` set is reviewed on every route, in sw-implement step 7, so the field says whether a second agent checks the result, not whether the work needs a plan.
 
 3. **Say the route** in one line before acting: `Route: <class> (<the rubric conditions that decided it>).` The line is written as given, word for word: it begins `Route:` at the start of its own line, and a sentence that gives the route in other words does not replace it, since a reader of the session finds the route by those words. Do not wait for an answer. When the user has waived the plan's approval, the line says so: `Route: <class>, plan approval waived by the user (<the rubric conditions that decided it>).`
 

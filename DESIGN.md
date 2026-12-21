@@ -113,11 +113,15 @@ Before a task exists, or before one that exists is trusted, `sw-brainstorm` sett
 
 | Size | When | What happens |
 | --- | --- | --- |
-| Large | any of: more than six "Done when" items, more than one area, an open question, a required review, or a new format, interface or migration other work will depend on | the planner writes a plan and the user approves it |
+| Large | any of: more than six "Done when" items, more than one area, a question left open in "Notes", a note or a "Done when" item that leaves a decision to the plan, or a new format, interface or migration other work will depend on | the planner writes a plan and the user approves it |
 | Small | one area, three "Done when" items or fewer, nothing left open, and the task file names the files that change, three or fewer | the implementer runs straight from the task file |
 | Medium | everything between, including a task whose file does not show how many files change | an "Approach" note of three to five lines in the task's "Notes", then the implementer |
 
 Each condition can be decided from the task file. "Area" has the vault's one meaning, the configured area a task's id prefix names (`areas` in `docs/.sw/config.json`), never a part of the code; in a project with one configured area every task is in one area. The items are counted by `check`'s `done when:` line. "A few files" was dropped because no reader could decide it: a task file that does not name its files is medium at least. The small-task rule is one line, word for word the same in `sw-plan-implement`, `sw-plan`, `sw-implement` and `sw-brainstorm`, since the latter three must work without `sw-plan-implement` loaded and `sw-brainstorm` names the next step by it; `test/skills.test.mjs` keeps the four copies equal.
+
+A note or a "Done when" item that leaves a decision to the plan, naming the plan as the place where something is shown or decided ("the plan shows that the rule does not break matching"), makes a task large however few its items: only the large route writes a plan, so on any other route nothing would carry the decision.
+
+`review:` is not in the large row. It answers whether a second agent checks the result, not whether the work needs a plan before it starts, and the review does not depend on the route: `sw-implement` reviews whenever `review:` is set, and `sw-autopilot` reviews every task. As a condition of the row it made every task large in a project that requires a review on every task, so the rubric no longer told a three-item task from a cross-area one: each task paid for a planner run it did not need, or the user lowered the route by habit, and a task that really was large then went through as medium too. `test/skills.test.mjs` keeps `review:` out of the rows.
 
 The reasoning is cost. A plan costs a planner run that reads the code; a note costs a few lines. The note is written without reading code, so it orders the work and names the checks but settles no technical question. Skipping the plan has a price too: questions a planner would have put to the user are decided by the implementer and reported afterwards.
 
